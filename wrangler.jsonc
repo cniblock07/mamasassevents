@@ -6,5 +6,12 @@
     "directory": "./public",
     "binding": "ASSETS",
     "run_worker_first": true
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mamasassy-db",
+      "database_id": "390dfa1f-df69-431d-b99e-a2ef4c85e7f2"
+    }
+  ]
 }
