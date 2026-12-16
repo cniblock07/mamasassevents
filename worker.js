@@ -11,5 +11,6 @@ if(p==='/api/inquiries'&&req.method==='POST'){if(req.headers.get('Origin')!==url
 if(p==='/api/admin/bookings'&&req.method==='GET'){const r=await env.DB.prepare('SELECT * FROM bookings ORDER BY date,created').all();return json(r.results)}
 if(p==='/api/admin/bookings'&&req.method==='PATCH'){const d=await req.json();if(!['New','Pending','Confirmed','Completed','Cancelled'].includes(d.status)||!Number.isSafeInteger(d.price)||!Number.isSafeInteger(d.deposit)||d.price<0||d.deposit<0)return json({error:'Invalid values'},400);await env.DB.prepare('UPDATE bookings SET status=?,price=?,deposit=?,notes=? WHERE id=?').bind(d.status,d.price,d.deposit,String(d.notes||'').slice(0,5000),String(d.id)).run();return json({ok:true})}
 return json({error:'Not found'},404)}
+if(p==='/')return env.ASSETS.fetch(new Request(new URL('/index.html',url),req));
 return env.ASSETS.fetch(req)
 }catch{return json({error:'Request could not be completed'},500)}}};
